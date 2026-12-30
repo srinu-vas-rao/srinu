@@ -1,4 +1,3 @@
-```html
 <!doctype html>
 <html lang="en">
 <head>
@@ -33,7 +32,7 @@ body:before{
  inset:0;
  background:
  linear-gradient(180deg,rgba(8,13,29,.48),rgba(8,13,29,.82)),
- url("assets/floating-memory-reference.webp") center/cover;
+ url("./floating-memory-reference.webp") center/cover;
  filter:blur(3px) brightness(.72);
  transform:scale(1.04);
  z-index:0
@@ -389,7 +388,7 @@ h1{
   <div class="photo-frame" id="photoFrame">
 
    <img id="mainPhoto"
-        src="assets/05-blazer-memory.webp"
+        src="./05-blazer-memory.webp"
         alt="A memory">
 
    <div class="photo-caption" id="photoCaption">
@@ -437,7 +436,7 @@ h1{
 </section>
 
 <audio id="audio"
-       src="assets/original-audio.mp3"
+       src="./original-audio.mp3"
        preload="auto"></audio>
 
 </div>
@@ -461,49 +460,49 @@ const count=document.getElementById('memoryCount');
 const photos=[
 
  {
-  src:'assets/05-blazer-memory.webp',
+  src:'./05-blazer-memory.webp',
   caption:'A frame I will always remember.',
   rotation:180
  },
 
  {
-  src:'assets/04-black-white-memory.webp',
+  src:'./04-black-white-memory.webp',
   caption:'Some moments never fade.',
   rotation:0
  },
 
  {
-  src:'assets/03-changed-memory.webp',
+  src:'./03-changed-memory.webp',
   caption:'A memory that still means something.',
   rotation:180
  },
 
  {
-  src:'assets/07-last-together.webp',
+  src:'./07-last-together.webp',
   caption:'One more moment together.',
   rotation:0
  },
 
  {
-  src:'assets/06-birthday-memory.webp',
+  src:'./06-special-day.webp',
   caption:'A day filled with memories.',
   rotation:0
  },
 
  {
-  src:'assets/01-first-memory.webp',
+  src:'./01-first-memory.webp',
   caption:'Where our story began.',
   rotation:0
  },
 
  {
-  src:'assets/02-favourite-memory.webp',
+  src:'./02-favourite-memory.webp',
   caption:'A moment I still hold close.',
   rotation:0
  },
 
  {
-  src:'assets/08-princess-forever.webp',
+  src:'./08-princess-forever.webp',
   caption:'You will always be my Princess.',
   rotation:0
  }
@@ -743,4 +742,3 @@ for(let i=0;i<28;i++){
 
 </body>
 </html>
-```
