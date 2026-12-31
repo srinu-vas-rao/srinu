@@ -171,23 +171,55 @@ h1{
 }
 
 .photo-frame{
+ position:relative;
  width:min(76vw,510px);
  height:min(62vh,570px);
- padding:10px 10px 0;
- background:#f8f0e9;
- box-shadow:0 25px 90px #000a;
- border-radius:3px;
+ padding:15px 15px 0 20px;
+ background:linear-gradient(90deg,#d7bd91 0,#f4e5c8 5%,#fbf1df 13%,#f7ead4 100%);
+ box-shadow:0 25px 90px #000a, inset 8px 0 13px #8b684533;
+ border:1px solid #e4cda8;
+ border-radius:4px 9px 9px 4px;
  display:flex;
  flex-direction:column;
  overflow:hidden;
  opacity:0;
  transform:translateY(13px) scale(.985);
+ transform-origin:left center;
+ backface-visibility:hidden;
+ perspective:1200px;
  transition:opacity .4s ease,transform .45s cubic-bezier(.2,.75,.15,1)
+}
+
+.photo-frame:before{
+ content:"";
+ position:absolute;
+ z-index:2;
+ left:0;
+ top:0;
+ bottom:0;
+ width:9px;
+ background:linear-gradient(90deg,#8b6748aa,#fff1d5aa,#b38a5d66);
+ pointer-events:none
+}
+
+.photo-frame:after{
+ content:"";
+ position:absolute;
+ z-index:2;
+ inset:7px 7px 42px 12px;
+ border:1px solid #c8aa7e88;
+ pointer-events:none
 }
 
 .photo-frame.visible{
  opacity:1;
  transform:translateY(0) scale(1)
+}
+
+.photo-frame.turning{
+ transform:perspective(1200px) rotateY(-78deg) translateX(-8px);
+ opacity:.72;
+ box-shadow:12px 20px 45px #0008
 }
 
 .photo-frame img{
@@ -318,9 +350,9 @@ h1{
   padding-top:22px
  }
  .photo-frame{
-  width:min(84vw,390px);
-  height:min(56vh,470px);
-  padding:8px 8px 0
+  width:min(88vw,390px);
+  height:min(54vh,450px);
+  padding:11px 10px 0 14px
  }
  .photo-caption{
   font-size:12px;
@@ -455,7 +487,8 @@ const message=document.getElementById('message');
 const count=document.getElementById('memoryCount');
 
 // PHOTO ORDER: 5, 4, 3, 7, 6, 1, 2, 8
-// First and third displayed photos are rotated 180 degrees.
+// Photos are shown in book order. The first and third source photos
+// are upside down, so rotate those two by 180 degrees before display.
 
 const photos=[
 
@@ -561,35 +594,38 @@ function showScreen(which){
 
 }
 
-// Display each photo with its individual rotation.
+// Turn the album page, then reveal the next correctly oriented photo.
 function setPhoto(i){
 
  if(i===lastPhoto)return;
-
  lastPhoto=i;
+ const nextPhoto=photos[i];
 
- frame.classList.remove('visible');
+ caption.textContent=nextPhoto.caption;
+ count.textContent=
+  String(i+1).padStart(2,'0')+
+  ' / '+
+  String(photos.length).padStart(2,'0');
 
- setTimeout(()=>{
-
-  photo.src=photos[i].src;
-
-  // Individual rotation for the selected photo.
-  photo.style.transform=`rotate(${photos[i].rotation}deg)`;
-
-  caption.textContent=photos[i].caption;
-
-  count.textContent=
-   String(i+1).padStart(2,'0')+
-   ' / '+
-   String(photos.length).padStart(2,'0');
-
-  requestAnimationFrame(()=>{
-   frame.classList.add('visible');
-  });
-
- },180);
-
+ // Preload first so a slow mobile connection never shows a blank page.
+ const loader=new Image();
+ loader.onload=()=>{
+  frame.classList.add('turning');
+  window.setTimeout(()=>{
+   photo.style.transform=`rotate(${nextPhoto.rotation}deg)`;
+   photo.src=nextPhoto.src;
+   requestAnimationFrame(()=>{
+    frame.classList.remove('turning');
+    frame.classList.add('visible');
+   });
+  },300);
+ };
+ loader.onerror=()=>{
+  console.error('Could not load photo:',nextPhoto.src);
+  frame.classList.remove('turning');
+  frame.classList.add('visible');
+ };
+ loader.src=nextPhoto.src;
 }
 
 function updateFromAudio(){
