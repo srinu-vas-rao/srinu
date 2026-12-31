@@ -1,566 +1,356 @@
 <!doctype html>
 <html lang="en">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="theme-color" content="#11182b">
 <title>The Love She Never Knew</title>
 
 <style>
-:root {
-    --ink: #fff8f5;
-    --rose: #f5c5d1;
-    --gold: #f4d6a1;
-    --night: #0b1020;
+:root{
+ --ink:#fff8f5;
+ --rose:#f5c5d1;
+ --gold:#f4d6a1;
+ --night:#0b1020
 }
 
-* {
-    box-sizing: border-box;
+*{box-sizing:border-box}
+
+html,body{
+ margin:0;
+ width:100%;
+ height:100%;
+ background:var(--night);
+ color:var(--ink);
+ font-family:Georgia,"Times New Roman",serif;
+ overflow:hidden
 }
 
-html, body {
-    margin: 0;
-    width: 100%;
-    height: 100%;
-    background: var(--night);
-    color: var(--ink);
-    font-family: Georgia, "Times New Roman", serif;
-    overflow: hidden;
+body:before{
+ content:"";
+ position:fixed;
+ inset:0;
+ background:
+ linear-gradient(180deg,rgba(8,13,29,.48),rgba(8,13,29,.82)),
+ url("./floating-memory-reference.webp") center/cover;
+ filter:blur(3px) brightness(.72);
+ transform:scale(1.04);
+ z-index:0
 }
 
-body::before {
-    content: "";
-    position: fixed;
-    inset: 0;
-    background:
-        linear-gradient(
-            180deg,
-            rgba(8,13,29,.48),
-            rgba(8,13,29,.82)
-        ),
-        url("./floating-memory-reference.webp") center/cover;
-
-    filter: blur(3px) brightness(.72);
-    transform: scale(1.04);
-    z-index: 0;
+body:after{
+ content:"";
+ position:fixed;
+ inset:0;
+ background:radial-gradient(
+ ellipse at 50% 42%,
+ transparent 0,
+ rgba(4,8,20,.22) 55%,
+ rgba(4,8,20,.76) 100%
+ );
+ z-index:0;
+ pointer-events:none
 }
 
-body::after {
-    content: "";
-    position: fixed;
-    inset: 0;
-    background: radial-gradient(
-        ellipse at 50% 42%,
-        transparent 0,
-        rgba(4,8,20,.22) 55%,
-        rgba(4,8,20,.76) 100%
-    );
-    z-index: 0;
-    pointer-events: none;
+.app{
+ position:relative;
+ z-index:1;
+ height:100dvh;
+ min-height:540px;
+ overflow:hidden
 }
 
-.app {
-    position: relative;
-    z-index: 1;
-    height: 100dvh;
-    min-height: 520px;
-    overflow: hidden;
+.grain{
+ position:absolute;
+ inset:0;
+ pointer-events:none;
+ opacity:.12;
+ background-image:url("data:image/svg+xml,%3Csvg viewBox='0 0 180 180' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='.25'/%3E%3C/svg%3E")
 }
 
-.grain {
-    position: absolute;
-    inset: 0;
-    pointer-events: none;
-    opacity: .12;
+.top{
+ position:absolute;
+ top:env(safe-area-inset-top,0);
+ left:0;
+ right:0;
+ display:flex;
+ justify-content:space-between;
+ align-items:center;
+ padding:18px 22px;
+ z-index:10
 }
 
-.top {
-    position: absolute;
-    top: env(safe-area-inset-top, 0);
-    left: 0;
-    right: 0;
-
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-
-    padding: 18px 22px;
-    z-index: 10;
+.brand{
+ font:10px Arial,sans-serif;
+ letter-spacing:.26em;
+ text-transform:uppercase;
+ color:#f5dce4
 }
 
-.brand {
-    font: 10px Arial, sans-serif;
-    letter-spacing: .26em;
-    text-transform: uppercase;
-    color: #f5dce4;
+.sound{
+ border:1px solid #ffffff55;
+ background:#11182b99;
+ color:#fff;
+ border-radius:30px;
+ padding:9px 13px;
+ font:10px Arial,sans-serif;
+ letter-spacing:.08em;
+ backdrop-filter:blur(12px);
+ cursor:pointer
 }
 
-.sound {
-    border: 1px solid #ffffff55;
-    background: #11182b99;
-    color: white;
-    border-radius: 30px;
-    padding: 9px 13px;
-    font: 10px Arial, sans-serif;
-    letter-spacing: .08em;
-    cursor: pointer;
+.screen{
+ position:absolute;
+ inset:0;
+ display:grid;
+ place-items:center;
+ padding:70px 18px 28px;
+ opacity:0;
+ visibility:hidden;
+ transition:opacity .65s ease,visibility .65s
 }
 
-.screen {
-    position: absolute;
-    inset: 0;
-
-    display: grid;
-    place-items: center;
-
-    padding: 70px 18px 28px;
-
-    opacity: 0;
-    visibility: hidden;
-
-    transition: opacity .65s ease, visibility .65s;
+.screen.active{
+ opacity:1;
+ visibility:visible
 }
 
-.screen.active {
-    opacity: 1;
-    visibility: visible;
+.intro,.final{
+ max-width:700px;
+ text-align:center;
+ z-index:3
 }
 
-.intro, .final {
-    max-width: 700px;
-    text-align: center;
-    z-index: 3;
+.eyebrow{
+ font:10px Arial,sans-serif;
+ letter-spacing:.34em;
+ text-transform:uppercase;
+ color:var(--gold);
+ margin-bottom:22px
 }
 
-.eyebrow {
-    font: 10px Arial, sans-serif;
-    letter-spacing: .34em;
-    text-transform: uppercase;
-    color: var(--gold);
-    margin-bottom: 22px;
+h1{
+ font-weight:400;
+ font-size:clamp(42px,9vw,84px);
+ line-height:.98;
+ letter-spacing:-.045em;
+ margin:0 0 22px;
+ text-shadow:0 8px 45px #0009
 }
 
-h1 {
-    font-weight: 400;
-    font-size: clamp(42px, 9vw, 84px);
-    line-height: .98;
-    letter-spacing: -.045em;
-    margin: 0 0 22px;
-    text-shadow: 0 8px 45px #0009;
+.intro p{
+ font-size:clamp(15px,2.5vw,19px);
+ line-height:1.7;
+ color:#f0dfe4;
+ max-width:450px;
+ margin:0 auto 30px
 }
 
-.intro p {
-    font-size: clamp(15px, 2.5vw, 19px);
-    line-height: 1.7;
-    color: #f0dfe4;
-    max-width: 450px;
-    margin: 0 auto 30px;
+.primary{
+ border:1px solid #f8d5dfaa;
+ background:linear-gradient(120deg,#f1c4ce,#d99cae);
+ color:#241724;
+ padding:14px 25px;
+ border-radius:40px;
+ font:12px Arial,sans-serif;
+ letter-spacing:.16em;
+ text-transform:uppercase;
+ box-shadow:0 10px 40px #10081777;
+ cursor:pointer
 }
 
-.primary {
-    border: 1px solid #f8d5dfaa;
-    background: linear-gradient(120deg,#f1c4ce,#d99cae);
-    color: #241724;
-    padding: 14px 25px;
-    border-radius: 40px;
-    font: 12px Arial, sans-serif;
-    letter-spacing: .16em;
-    text-transform: uppercase;
-    cursor: pointer;
-    box-shadow: 0 10px 40px #10081777;
+.story-content{
+ width:min(92vw,760px);
+ height:100%;
+ display:flex;
+ flex-direction:column;
+ align-items:center;
+ justify-content:center;
+ gap:clamp(14px,3vh,25px);
+ padding-top:16px
 }
 
-/* ORIGINAL SIMPLE OPEN BOOK */
-
-.story-content {
-    width: min(94vw, 900px);
-    height: 100%;
-
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    justify-content: center;
-
-    gap: clamp(12px, 2.4vh, 22px);
-    padding-top: 14px;
+.photo-frame{
+ width:min(76vw,510px);
+ height:min(62vh,570px);
+ padding:10px 10px 0;
+ background:#f8f0e9;
+ box-shadow:0 25px 90px #000a;
+ border-radius:3px;
+ display:flex;
+ flex-direction:column;
+ overflow:hidden;
+ opacity:0;
+ transform:translateY(13px) scale(.985);
+ transition:opacity .4s ease,transform .45s cubic-bezier(.2,.75,.15,1)
 }
 
-.book {
-    position: relative;
-
-    width: min(90vw, 820px);
-    height: min(57vh, 510px);
-    min-height: 280px;
-
-    display: flex;
-
-    filter: drop-shadow(0 24px 32px #0009);
+.photo-frame.visible{
+ opacity:1;
+ transform:translateY(0) scale(1)
 }
 
-.book::before {
-    content: "";
-
-    position: absolute;
-    left: 50%;
-    top: 5px;
-    bottom: 5px;
-
-    width: 17px;
-
-    transform: translateX(-50%);
-
-    background: linear-gradient(
-        90deg,
-        #92704a,
-        #d8bd91 28%,
-        #6d5037 52%,
-        #e4c99c 78%,
-        #8d6845
-    );
-
-    z-index: 4;
-    border-radius: 4px;
-    box-shadow: 0 0 12px #4a2e1b66;
+.photo-frame img{
+ display:block;
+ width:100%;
+ height:auto;
+ min-height:0;
+ flex:1;
+ object-fit:contain;
+ object-position:center;
+ background:#e7dfe0;
+ transition:transform .3s ease
 }
 
-.book-page {
-    position: relative;
-
-    width: 50%;
-    height: 100%;
-
-    overflow: hidden;
-
-    background: linear-gradient(
-        90deg,
-        #dfc99f,
-        #fbf2df 8%,
-        #f7ecd6 92%,
-        #e3d0ad
-    );
-
-    border: 1px solid #d3b98e;
-    color: #59443c;
+.photo-caption{
+ flex:0 0 auto;
+ min-height:38px;
+ display:flex;
+ align-items:center;
+ justify-content:center;
+ font:italic 13px Georgia,serif;
+ color:#604b52;
+ text-align:center;
+ padding:5px 8px 8px;
+ margin:0;
+ background:#f8f0e9;
+ line-height:1.25
 }
 
-.book-page.left {
-    border-radius: 9px 0 0 8px;
-
-    box-shadow: inset -12px 0 18px #8c6b4422;
-
-    padding: clamp(15px, 3vw, 34px);
-
-    display: flex;
-    flex-direction: column;
-    justify-content: center;
-    text-align: center;
+.message{
+ width:min(90vw,760px);
+ min-height:62px;
+ text-align:center;
+ font-size:clamp(17px,3.1vw,25px);
+ line-height:1.42;
+ color:#fff5f2;
+ text-shadow:0 3px 22px #000;
+ opacity:0;
+ transform:translateY(9px);
+ transition:opacity .35s ease,transform .35s ease;
+ padding:0 8px
 }
 
-.book-page.right {
-    border-radius: 0 9px 8px 0;
-
-    box-shadow: inset 12px 0 18px #8c6b4422;
-
-    padding: clamp(10px, 2vw, 20px);
-
-    display: flex;
-    flex-direction: column;
+.message.show{
+ opacity:1;
+ transform:translateY(0)
 }
 
-.book-kicker {
-    font: 9px Arial, sans-serif;
-    letter-spacing: .22em;
-    text-transform: uppercase;
-    color: #a17c59;
-    margin-bottom: 18px;
+.memory-count{
+ position:absolute;
+ bottom:16px;
+ right:20px;
+ font:10px Arial,sans-serif;
+ letter-spacing:.2em;
+ color:#fff9
 }
 
-.book-note {
-    font-size: clamp(15px, 2vw, 23px);
-    line-height: 1.55;
-    font-style: italic;
-    color: #604b52;
+.final{
+ padding:24px;
+ width:min(94vw,760px)
 }
 
-.book-ornament {
-    margin-top: 22px;
-    color: #b18b62;
-    font-size: 22px;
-    letter-spacing: .3em;
+#endingTitle{
+ font-size:clamp(42px,9vw,82px);
+ margin-bottom:20px
 }
 
-/* SINGLE PHOTO FRAME */
-
-.photo-wrap {
-    position: relative;
-
-    flex: 1;
-    min-height: 0;
-
-    background: #e8deca;
-    border: 7px solid #fff9ed;
-
-    box-shadow: 0 4px 13px #654a3030;
-
-    overflow: hidden;
-
-    display: grid;
-    place-items: center;
+.final .line{
+ font-size:clamp(16px,3vw,24px);
+ line-height:1.55;
+ color:#fff4f2
 }
 
-.photo-wrap img {
-    width: 100%;
-    height: 100%;
-
-    object-fit: contain;
-    object-position: center;
-
-    display: block;
-
-    opacity: 1;
-    transition: opacity .35s ease;
+.newyear{
+ font-size:clamp(15px,2.7vw,20px);
+ line-height:1.6;
+ color:#f6d5df;
+ margin-top:22px
 }
 
-.photo-wrap img.changing {
-    opacity: 0;
+.signature{
+ margin-top:24px;
+ color:#f7c7d4;
+ font-style:italic;
+ font-size:21px
 }
 
-.photo-caption {
-    min-height: 34px;
-
-    display: flex;
-    align-items: center;
-    justify-content: center;
-
-    text-align: center;
-
-    padding: 6px 4px 0;
-
-    color: #604b52;
-    font: italic 12px Georgia, serif;
-    line-height: 1.25;
+.hint{
+ font:10px Arial,sans-serif;
+ letter-spacing:.16em;
+ color:#f2dce3;
+ margin-top:22px
 }
 
-/* STORY MESSAGE */
-
-.message {
-    width: min(90vw, 800px);
-    min-height: 58px;
-
-    text-align: center;
-
-    font-size: clamp(16px, 2.8vw, 23px);
-    line-height: 1.42;
-
-    color: #fff5f2;
-    text-shadow: 0 3px 22px #000;
-
-    opacity: 0;
-    transform: translateY(9px);
-
-    transition: opacity .35s ease, transform .35s ease;
-
-    padding: 0 8px;
+.particle{
+ position:absolute;
+ width:4px;
+ height:4px;
+ border-radius:50%;
+ background:#ffd9a1;
+ box-shadow:0 0 12px 3px #ffcf8b88;
+ animation:rise linear infinite;
+ opacity:.6;
+ pointer-events:none
 }
 
-.message.show {
-    opacity: 1;
-    transform: translateY(0);
+@keyframes rise{
+ from{
+  transform:translateY(15vh) scale(.5);
+  opacity:0
+ }
+ 20%{opacity:.7}
+ to{
+  transform:translateY(-110vh) scale(1.3);
+  opacity:0
+ }
 }
 
-.memory-count {
-    position: absolute;
-    bottom: 16px;
-    right: 20px;
-
-    font: 10px Arial, sans-serif;
-    letter-spacing: .2em;
-    color: #fff9;
+@media(max-width:600px){
+ .top{padding:15px}
+ .brand{font-size:8px}
+ .screen{
+  padding-left:12px;
+  padding-right:12px
+ }
+ .story-content{
+  gap:15px;
+  padding-top:22px
+ }
+ .photo-frame{
+  width:min(84vw,390px);
+  height:min(56vh,470px);
+  padding:8px 8px 0
+ }
+ .photo-caption{
+  font-size:12px;
+  min-height:36px
+ }
+ .message{
+  font-size:17px;
+  min-height:68px
+ }
+ .memory-count{
+  bottom:12px;
+  right:13px
+ }
+ .final{padding:15px}
 }
 
-/* ENDING */
-
-.final {
-    padding: 24px;
-    width: min(94vw, 760px);
+@media(max-height:650px){
+ .photo-frame{height:48vh}
+ .story-content{gap:10px}
+ .message{font-size:16px}
+ .final{padding:12px}
+ .newyear{margin-top:12px}
+ .signature{margin-top:12px}
 }
 
-#endingTitle {
-    font-size: clamp(42px, 9vw, 82px);
-    margin-bottom: 20px;
-}
-
-.final .line {
-    font-size: clamp(16px, 3vw, 24px);
-    line-height: 1.55;
-    color: #fff4f2;
-}
-
-.newyear {
-    font-size: clamp(15px, 2.7vw, 20px);
-    line-height: 1.6;
-    color: #f6d5df;
-    margin-top: 22px;
-}
-
-.signature {
-    margin-top: 24px;
-    color: #f7c7d4;
-    font-style: italic;
-    font-size: 21px;
-}
-
-.hint {
-    font: 10px Arial, sans-serif;
-    letter-spacing: .16em;
-    color: #f2dce3;
-    margin-top: 22px;
-}
-
-/* LIGHT PARTICLES */
-
-.particle {
-    position: absolute;
-
-    width: 4px;
-    height: 4px;
-
-    border-radius: 50%;
-
-    background: #ffd9a1;
-
-    box-shadow: 0 0 12px 3px #ffcf8b88;
-
-    animation: rise linear infinite;
-    opacity: .6;
-
-    pointer-events: none;
-}
-
-@keyframes rise {
-    from {
-        transform: translateY(15vh) scale(.5);
-        opacity: 0;
-    }
-
-    20% {
-        opacity: .7;
-    }
-
-    to {
-        transform: translateY(-110vh) scale(1.3);
-        opacity: 0;
-    }
-}
-
-/* MOBILE */
-
-@media(max-width:600px) {
-
-    .top {
-        padding: 15px;
-    }
-
-    .brand {
-        font-size: 8px;
-    }
-
-    .screen {
-        padding-left: 10px;
-        padding-right: 10px;
-    }
-
-    .story-content {
-        gap: 12px;
-        padding-top: 20px;
-    }
-
-    .book {
-        width: 94vw;
-        height: min(48vh,410px);
-        min-height: 260px;
-    }
-
-    .book-page.left {
-        padding: 10px;
-    }
-
-    .book-page.right {
-        padding: 8px;
-    }
-
-    .book-kicker {
-        font-size: 7px;
-        letter-spacing: .12em;
-        margin-bottom: 10px;
-    }
-
-    .book-note {
-        font-size: clamp(12px,3.3vw,16px);
-        line-height: 1.4;
-    }
-
-    .book-ornament {
-        font-size: 16px;
-        margin-top: 12px;
-    }
-
-    .photo-wrap {
-        border-width: 5px;
-    }
-
-    .photo-caption {
-        font-size: 10px;
-        min-height: 29px;
-    }
-
-    .message {
-        font-size: 16px;
-        min-height: 66px;
-    }
-
-    .memory-count {
-        bottom: 10px;
-        right: 12px;
-    }
-
-    .final {
-        padding: 15px;
-    }
-}
-
-@media(max-height:650px) {
-
-    .book {
-        height: 48vh;
-    }
-
-    .story-content {
-        gap: 8px;
-    }
-
-    .message {
-        font-size: 15px;
-    }
-
-    .final {
-        padding: 12px;
-    }
-
-    .newyear {
-        margin-top: 12px;
-    }
-
-    .signature {
-        margin-top: 12px;
-    }
-}
-
-@media(prefers-reduced-motion:reduce) {
-    *, *::before, *::after {
-        animation-duration: .01ms !important;
-        transition-duration: .01ms !important;
-    }
+@media(prefers-reduced-motion:reduce){
+ *,*:before,*:after{
+  animation-duration:.01ms!important;
+  transition-duration:.01ms!important
+ }
 }
 </style>
 </head>
@@ -572,568 +362,380 @@ h1 {
 <div class="grain"></div>
 
 <header class="top">
-    <div class="brand">A story held in my world</div>
-    <button class="sound" id="soundBtn">SOUND ON</button>
+ <div class="brand">A story held in my world</div>
+ <button class="sound" id="soundBtn">SOUND ON</button>
 </header>
 
-
-<!-- START PAGE -->
-
 <section class="screen active" id="intro">
+ <div class="intro">
+  <div class="eyebrow">A little world of memories</div>
 
-    <div class="intro">
+  <h1>The Love<br>She Never Knew</h1>
 
-        <div class="eyebrow">A little world of memories</div>
+  <p>
+   Some memories never leave. Some feelings are too deep for words.
+   This is a story told through moments, music and a heart that remembers.
+  </p>
 
-        <h1>
-            The Love<br>
-            She Never Knew
-        </h1>
-
-        <p>
-            Some memories never leave.
-            Some feelings are too deep for words.
-            This is a story told through moments,
-            music and a heart that remembers.
-        </p>
-
-        <button class="primary" id="start">
-            What My Heart Could Never Say
-        </button>
-
-    </div>
-
+  <button class="primary" id="start">What My Heart Could Never Say</button>
+ </div>
 </section>
-
-
-<!-- STORY PAGE -->
 
 <section class="screen" id="story">
 
-    <div class="story-content">
+ <div class="story-content">
 
-        <div class="book" id="book">
+  <div class="photo-frame" id="photoFrame">
 
-            <div class="book-page left">
+   <img id="mainPhoto"
+        src="./05-blazer-memory.webp"
+        alt="A memory">
 
-                <div class="book-kicker">
-                    A page from my heart
-                </div>
+   <div class="photo-caption" id="photoCaption">
+    A frame I will always remember.
+   </div>
 
-                <div class="book-note" id="bookNote">
-                    Some memories never leave us.
-                    They stay quietly, like a story written
-                    between the pages.
-                </div>
+  </div>
 
-                <div class="book-ornament">
-                    ✧ · ✧
-                </div>
+  <div class="message" id="message" aria-live="polite"></div>
 
-            </div>
+ </div>
 
-
-            <div class="book-page right">
-
-                <div class="photo-wrap">
-
-                    <img
-                        id="mainPhoto"
-                        src="./05-blazer-memory.webp"
-                        alt="A memory"
-                    >
-
-                </div>
-
-                <div class="photo-caption" id="photoCaption">
-                    A frame I will always remember.
-                </div>
-
-            </div>
-
-        </div>
-
-        <div class="message" id="message" aria-live="polite"></div>
-
-    </div>
-
-    <div class="memory-count" id="memoryCount">
-        01 / 08
-    </div>
+ <div class="memory-count" id="memoryCount">01 / 08</div>
 
 </section>
-
-
-<!-- ENDING PAGE -->
 
 <section class="screen" id="ending">
 
-    <div class="final">
+ <div class="final">
 
-        <div class="eyebrow">For you, Princess</div>
+  <div class="eyebrow">For you, Princess</div>
 
-        <h1 id="endingTitle">
-            Some feelings<br>
-            stay forever.
-        </h1>
+  <h1 id="endingTitle">Some feelings<br>stay forever.</h1>
 
-        <div class="line">
-            You may never know the whole story my heart carries.
-            But every memory was real, every feeling was true,
-            and I will always wish happiness for you.
-        </div>
+  <div class="line">
+   You may never know the whole story my heart carries.
+   But every memory was real, every feeling was true,
+   and I will always wish happiness for you.
+  </div>
 
-        <div class="newyear">
-            Happy New Year, Princess! ❤️
-            Always keep smiling, stay happy and
-            let that beautiful smile never fade. ✨
-        </div>
+  <div class="newyear">
+   Happy New Year, Princess! ❤️ Always keep smiling,
+   stay happy and let that beautiful smile never fade. ✨
+  </div>
 
-        <div class="signature">
-            With lots of love,<br>
-            Your Srinuuu ❤️
-        </div>
+  <div class="signature">
+   With lots of love,<br>
+   Your Srinuuu ❤️
+  </div>
 
-        <div class="hint">
-            THE END OF THIS LITTLE STORY
-        </div>
+  <div class="hint">THE END OF THIS LITTLE STORY</div>
 
-    </div>
+ </div>
 
 </section>
 
-
-<audio
-    id="audio"
-    src="./original-audio.mp3"
-    preload="auto">
-</audio>
+<audio id="audio"
+       src="./original-audio.mp3"
+       preload="auto"></audio>
 
 </div>
 
-
 <script>
 
-/* ELEMENTS */
+const audio=document.getElementById('audio');
+const intro=document.getElementById('intro');
+const story=document.getElementById('story');
+const ending=document.getElementById('ending');
 
-const audio = document.getElementById("audio");
+const frame=document.getElementById('photoFrame');
+const photo=document.getElementById('mainPhoto');
+const caption=document.getElementById('photoCaption');
+const message=document.getElementById('message');
+const count=document.getElementById('memoryCount');
 
-const intro = document.getElementById("intro");
-const story = document.getElementById("story");
-const ending = document.getElementById("ending");
+// PHOTO ORDER: 5, 4, 3, 7, 6, 1, 2, 8
+// Photos 5 and 3 retain the previous 180-degree rotation.
 
-const photo = document.getElementById("mainPhoto");
-const caption = document.getElementById("photoCaption");
+const photos=[
 
-const message = document.getElementById("message");
-const count = document.getElementById("memoryCount");
+ {
+  src:'./05-blazer-memory.webp',
+  caption:'A frame I will always remember.',
+  rotation:180
+ },
 
-const bookNote = document.getElementById("bookNote");
+ {
+  src:'./04-black-white-memory.webp',
+  caption:'Some moments never fade.',
+  rotation:0
+ },
 
+ {
+  src:'./03-changed-memory.webp',
+  caption:'A memory that still means something.',
+  rotation:180
+ },
 
-/* PHOTOS - ORIGINAL ORDER */
+ {
+  src:'./07-last-together.webp',
+  caption:'One more moment together.',
+  rotation:0
+ },
 
-const photos = [
+ {
+  src:'./06-special-day.webp',
+  caption:'A day filled with memories.',
+  rotation:0
+ },
 
-    {
-        src: "./05-blazer-memory.webp",
-        caption: "A frame I will always remember."
-    },
+ {
+  src:'./01-first-memory.webp',
+  caption:'Where our story began.',
+  rotation:0
+ },
 
-    {
-        src: "./04-black-white-memory.webp",
-        caption: "Some moments never fade."
-    },
+ {
+  src:'./02-favourite-memory.webp',
+  caption:'A moment I still hold close.',
+  rotation:0
+ },
 
-    {
-        src: "./03-changed-memory.webp",
-        caption: "A memory that still means something."
-    },
-
-    {
-        src: "./07-last-together.webp",
-        caption: "One more moment together."
-    },
-
-    {
-        src: "./06-special-day.webp",
-        caption: "A day filled with memories."
-    },
-
-    {
-        src: "./01-first-memory.webp",
-        caption: "Where our story began."
-    },
-
-    {
-        src: "./02-favourite-memory.webp",
-        caption: "A moment I still hold close."
-    },
-
-    {
-        src: "./08-princess-forever.webp",
-        caption: "You will always be my Princess."
-    }
-
-];
-
-
-/* PHOTO TIMINGS */
-
-const scenes = [
-    0,
-    8.5,
-    17,
-    25.5,
-    34,
-    42.5,
-    51,
-    59.5
-];
-
-
-/* LEFT PAGE TEXT */
-
-const bookNotes = [
-
-    "Some memories never leave us. They stay quietly, like a story written between the pages.",
-
-    "Even the simplest moments can become the ones we remember the most.",
-
-    "There are memories that time cannot change, no matter how quietly they are kept.",
-
-    "If I could turn back time, I would still treasure the moments we shared.",
-
-    "Some days become special simply because they happened with you.",
-
-    "Every story has a beginning. This is one I will always remember.",
-
-    "A favourite memory is one the heart keeps returning to.",
-
-    "And on this final page, I wish you nothing but happiness, Princess. ❤️"
+ {
+  src:'./08-princess-forever.webp',
+  caption:'You will always be my Princess.',
+  rotation:0
+ }
 
 ];
 
+const scenes=[0,8.5,17,25.5,34,42.5,51,59.5];
 
-/* MESSAGES */
+const messages=[
 
-const messages = [
+ {
+  start:2.0,
+  end:10.8,
+  text:'You never knew how deeply I loved you.'
+ },
 
-    {
-        start: 2,
-        end: 10.8,
-        text: "You never knew how deeply I loved you."
-    },
+ {
+  start:12.0,
+  end:21.0,
+  text:'Maybe back then, you never tried to see things from my side or understand what I was going through.'
+ },
 
-    {
-        start: 12,
-        end: 21,
-        text: "Maybe back then, you never tried to see things from my side or understand what I was going through."
-    },
+ {
+  start:22.5,
+  end:31.0,
+  text:'Just once, put yourself in my place and think about how much I loved you and how much pain I silently went through.'
+ },
 
-    {
-        start: 22.5,
-        end: 31,
-        text: "Just once, put yourself in my place and think about how much I loved you and how much pain I silently went through."
-    },
+ {
+  start:33.0,
+  end:50.5,
+  text:'Just take five minutes, Princess. Imagine yourself in my place and remember everything from the day we first met until today — every moment, every memory and everything we have shared. ❤️'
+ },
 
-    {
-        start: 33,
-        end: 50.5,
-        text: "Just take five minutes, Princess. Imagine yourself in my place and remember everything from the day we first met until today — every moment, every memory and everything we have shared. ❤️"
-    },
-
-    {
-        start: 52,
-        end: 63.8,
-        text: "Maybe then, you would understand the feelings I could never fully express."
-    }
+ {
+  start:52.0,
+  end:63.8,
+  text:'Maybe then, you would understand the feelings I could never fully express.'
+ }
 
 ];
 
+let started=false;
+let lastPhoto=-1;
+let lastMessage=-1;
+let raf=0;
+let endingShown=false;
 
-let started = false;
-let lastPhoto = -1;
-let lastMessage = -1;
-let raf = 0;
-let endingShown = false;
+function showScreen(which){
 
+ [intro,story,ending].forEach(s=>{
+  s.classList.remove('active');
+ });
 
-/* SCREEN CHANGE */
-
-function showScreen(which) {
-
-    [intro, story, ending].forEach(screen => {
-        screen.classList.remove("active");
-    });
-
-    which.classList.add("active");
+ which.classList.add('active');
 
 }
 
+// Display each photo with its individual rotation.
+function setPhoto(i){
 
-/* CHANGE PHOTO - NO DUPLICATE IMAGE */
+ if(i===lastPhoto)return;
 
-function setPhoto(index) {
+ lastPhoto=i;
 
-    if (index === lastPhoto) return;
+ frame.classList.remove('visible');
 
-    lastPhoto = index;
+ setTimeout(()=>{
 
-    const item = photos[index];
+  photo.src=photos[i].src;
 
-    const loader = new Image();
+  photo.style.transform=`rotate(${photos[i].rotation}deg)`;
 
-    count.textContent =
-        String(index + 1).padStart(2, "0") +
-        " / " +
-        String(photos.length).padStart(2, "0");
+  caption.textContent=photos[i].caption;
 
+  count.textContent=
+   String(i+1).padStart(2,'0')+
+   ' / '+
+   String(photos.length).padStart(2,'0');
 
-    loader.onload = () => {
+  requestAnimationFrame(()=>{
+   frame.classList.add('visible');
+  });
 
-        photo.classList.add("changing");
-
-        window.setTimeout(() => {
-
-            photo.src = item.src;
-
-            caption.textContent = item.caption;
-
-            bookNote.textContent = bookNotes[index];
-
-            photo.classList.remove("changing");
-
-        }, 180);
-
-    };
-
-
-    loader.onerror = () => {
-
-        console.error(
-            "Could not load photo:",
-            item.src
-        );
-
-    };
-
-
-    loader.src = item.src;
+ },180);
 
 }
 
+function updateFromAudio(){
 
-/* AUDIO TIMELINE */
+ if(!started||audio.paused)return;
 
-function updateFromAudio() {
+ const t=audio.currentTime;
 
-    if (!started || audio.paused) return;
+ if(t>=65&&!endingShown){
+  endingShown=true;
+  showScreen(ending);
+ }
 
-    const time = audio.currentTime;
+ if(!endingShown){
 
+  let index=0;
 
-    /* SHOW ENDING */
+  for(let i=0;i<scenes.length;i++){
+   if(t>=scenes[i])index=i;
+  }
 
-    if (time >= 65 && !endingShown) {
+  setPhoto(index);
 
-        endingShown = true;
+  let mi=messages.findIndex(m=>t>=m.start&&t<m.end);
 
-        showScreen(ending);
+  if(mi!==lastMessage){
 
-    }
+   lastMessage=mi;
 
+   if(mi<0){
+    message.classList.remove('show');
+   }else{
+    message.textContent=messages[mi].text;
+    message.classList.add('show');
+   }
 
-    if (!endingShown) {
+  }
 
-        let index = 0;
+ }
 
-        for (let i = 0; i < scenes.length; i++) {
-
-            if (time >= scenes[i]) {
-                index = i;
-            }
-
-        }
-
-        setPhoto(index);
-
-
-        /* DISPLAY MESSAGES */
-
-        const messageIndex = messages.findIndex(item => {
-
-            return time >= item.start && time < item.end;
-
-        });
-
-
-        if (messageIndex !== lastMessage) {
-
-            lastMessage = messageIndex;
-
-            if (messageIndex < 0) {
-
-                message.classList.remove("show");
-
-            } else {
-
-                message.textContent =
-                    messages[messageIndex].text;
-
-                message.classList.add("show");
-
-            }
-
-        }
-
-    }
-
-
-    raf = requestAnimationFrame(updateFromAudio);
+ raf=requestAnimationFrame(updateFromAudio);
 
 }
 
+async function startStory(){
 
-/* START STORY */
+ if(started)return;
 
-async function startStory() {
+ started=true;
 
-    if (started) return;
+ showScreen(story);
 
-    started = true;
+ setPhoto(0);
 
-    showScreen(story);
+ try{
 
-    setPhoto(0);
+  await audio.play();
 
-    try {
+  document.getElementById('soundBtn').textContent='SOUND ON';
 
-        await audio.play();
+  raf=requestAnimationFrame(updateFromAudio);
 
-        document.getElementById("soundBtn").textContent =
-            "SOUND ON";
+ }catch(e){
 
-        raf = requestAnimationFrame(updateFromAudio);
+  document.getElementById('soundBtn').textContent='TAP SOUND';
 
-    } catch (error) {
+  started=false;
 
-        document.getElementById("soundBtn").textContent =
-            "TAP SOUND";
-
-        started = false;
-
-        showScreen(intro);
-
-    }
+ }
 
 }
 
-
-/* START BUTTON */
-
-document.getElementById("start").addEventListener(
-    "click",
-    startStory
+document.getElementById('start').addEventListener(
+ 'click',
+ startStory
 );
 
+document.getElementById('soundBtn').addEventListener(
+ 'click',
+ async()=>{
 
-/* SOUND BUTTON */
+  if(audio.paused){
 
-document.getElementById("soundBtn").addEventListener(
-    "click",
-    async () => {
+   try{
 
-        if (audio.paused) {
+    await audio.play();
 
-            try {
+    document.getElementById('soundBtn').textContent='SOUND ON';
 
-                await audio.play();
+    if(!started){
 
-                document.getElementById("soundBtn").textContent =
-                    "SOUND ON";
+     started=true;
 
-                if (!started) {
+     showScreen(story);
 
-                    started = true;
-
-                    showScreen(story);
-
-                    setPhoto(0);
-
-                }
-
-                cancelAnimationFrame(raf);
-
-                raf = requestAnimationFrame(updateFromAudio);
-
-            } catch (error) {
-
-                document.getElementById("soundBtn").textContent =
-                    "TAP SOUND";
-
-            }
-
-        } else {
-
-            audio.pause();
-
-            document.getElementById("soundBtn").textContent =
-                "SOUND OFF";
-
-            cancelAnimationFrame(raf);
-
-        }
+     setPhoto(0);
 
     }
-);
-
-
-/* AUDIO END */
-
-audio.addEventListener("ended", () => {
 
     cancelAnimationFrame(raf);
 
-    showScreen(ending);
+    raf=requestAnimationFrame(updateFromAudio);
+
+   }catch(e){
+
+    document.getElementById('soundBtn').textContent='TAP SOUND';
+
+   }
+
+  }else{
+
+   audio.pause();
+
+   document.getElementById('soundBtn').textContent='SOUND OFF';
+
+   cancelAnimationFrame(raf);
+
+  }
+
+ }
+);
+
+audio.addEventListener('ended',()=>{
+
+ cancelAnimationFrame(raf);
+
+ showScreen(ending);
 
 });
 
+for(let i=0;i<28;i++){
 
-/* FLOATING LIGHTS */
+ const p=document.createElement('i');
 
-for (let i = 0; i < 28; i++) {
+ p.className='particle';
 
-    const particle = document.createElement("i");
+ p.style.left=Math.random()*100+'%';
 
-    particle.className = "particle";
+ p.style.bottom=(-10+Math.random()*20)+'%';
 
-    particle.style.left =
-        Math.random() * 100 + "%";
+ p.style.animationDuration=(9+Math.random()*13)+'s';
 
-    particle.style.bottom =
-        (-10 + Math.random() * 20) + "%";
+ p.style.animationDelay=(-Math.random()*18)+'s';
 
-    particle.style.animationDuration =
-        (9 + Math.random() * 13) + "s";
-
-    particle.style.animationDelay =
-        (-Math.random() * 18) + "s";
-
-    document.getElementById("app").appendChild(particle);
+ document.getElementById('app').appendChild(p);
 
 }
-
-
-/* PRELOAD PHOTOS */
-
-photos.forEach(item => {
-
-    const img = new Image();
-
-    img.src = item.src;
-
-});
 
 </script>
 
