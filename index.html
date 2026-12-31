@@ -1,17 +1,17 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<meta name="theme-color" content="#21150f">
-
+<meta name="theme-color" content="#11182b">
 <title>The Love She Never Knew</title>
 
 <style>
 :root {
-    --paper: #ead6b4;
-    --ink: #59402d;
-    --night: #100d0b;
+    --ink: #fff8f5;
+    --rose: #f5c5d1;
+    --gold: #f4d6a1;
+    --night: #0b1020;
 }
 
 * {
@@ -23,7 +23,7 @@ html, body {
     width: 100%;
     height: 100%;
     background: var(--night);
-    color: white;
+    color: var(--ink);
     font-family: Georgia, "Times New Roman", serif;
     overflow: hidden;
 }
@@ -35,12 +35,12 @@ body::before {
     background:
         linear-gradient(
             180deg,
-            rgba(12,9,6,.38),
-            rgba(12,8,5,.78)
+            rgba(8,13,29,.48),
+            rgba(8,13,29,.82)
         ),
         url("./floating-memory-reference.webp") center/cover;
 
-    filter: blur(3px) brightness(.7);
+    filter: blur(3px) brightness(.72);
     transform: scale(1.04);
     z-index: 0;
 }
@@ -50,19 +50,20 @@ body::after {
     position: fixed;
     inset: 0;
     background: radial-gradient(
-        ellipse at center,
-        transparent,
-        rgba(0,0,0,.65)
+        ellipse at 50% 42%,
+        transparent 0,
+        rgba(4,8,20,.22) 55%,
+        rgba(4,8,20,.76) 100%
     );
-    pointer-events: none;
     z-index: 0;
+    pointer-events: none;
 }
 
 .app {
     position: relative;
     z-index: 1;
     height: 100dvh;
-    min-height: 540px;
+    min-height: 520px;
     overflow: hidden;
 }
 
@@ -70,14 +71,12 @@ body::after {
     position: absolute;
     inset: 0;
     pointer-events: none;
-    opacity: .1;
+    opacity: .12;
 }
-
-/* TOP BAR */
 
 .top {
     position: absolute;
-    top: 0;
+    top: env(safe-area-inset-top, 0);
     left: 0;
     right: 0;
 
@@ -85,12 +84,12 @@ body::after {
     justify-content: space-between;
     align-items: center;
 
-    padding: 17px 22px;
+    padding: 18px 22px;
     z-index: 10;
 }
 
 .brand {
-    font: 10px Arial;
+    font: 10px Arial, sans-serif;
     letter-spacing: .26em;
     text-transform: uppercase;
     color: #f5dce4;
@@ -102,11 +101,10 @@ body::after {
     color: white;
     border-radius: 30px;
     padding: 9px 13px;
-    font: 10px Arial;
+    font: 10px Arial, sans-serif;
+    letter-spacing: .08em;
     cursor: pointer;
 }
-
-/* SCREENS */
 
 .screen {
     position: absolute;
@@ -115,20 +113,18 @@ body::after {
     display: grid;
     place-items: center;
 
-    padding: 66px 16px 24px;
+    padding: 70px 18px 28px;
 
     opacity: 0;
     visibility: hidden;
 
-    transition: opacity .65s ease;
+    transition: opacity .65s ease, visibility .65s;
 }
 
 .screen.active {
     opacity: 1;
     visibility: visible;
 }
-
-/* INTRO */
 
 .intro, .final {
     max-width: 700px;
@@ -137,10 +133,10 @@ body::after {
 }
 
 .eyebrow {
-    font: 10px Arial;
+    font: 10px Arial, sans-serif;
     letter-spacing: .34em;
     text-transform: uppercase;
-    color: #f4d6a1;
+    color: var(--gold);
     margin-bottom: 22px;
 }
 
@@ -148,6 +144,7 @@ h1 {
     font-weight: 400;
     font-size: clamp(42px, 9vw, 84px);
     line-height: .98;
+    letter-spacing: -.045em;
     margin: 0 0 22px;
     text-shadow: 0 8px 45px #0009;
 }
@@ -166,16 +163,17 @@ h1 {
     color: #241724;
     padding: 14px 25px;
     border-radius: 40px;
-    font: 12px Arial;
+    font: 12px Arial, sans-serif;
     letter-spacing: .16em;
     text-transform: uppercase;
     cursor: pointer;
+    box-shadow: 0 10px 40px #10081777;
 }
 
-/* SCRAPBOOK */
+/* ORIGINAL SIMPLE OPEN BOOK */
 
 .story-content {
-    width: min(96vw, 1020px);
+    width: min(94vw, 900px);
     height: 100%;
 
     display: flex;
@@ -183,347 +181,176 @@ h1 {
     align-items: center;
     justify-content: center;
 
-    gap: 16px;
+    gap: clamp(12px, 2.4vh, 22px);
     padding-top: 14px;
 }
 
-.book-stage {
-    position: relative;
-
-    width: min(94vw, 940px);
-    height: min(59vh, 570px);
-    min-height: 300px;
-
-    filter: drop-shadow(0 26px 28px #000b);
-}
-
-/* BOOK COVER */
-
-.book-stage::before {
-    content: "";
-    position: absolute;
-    inset: 8px 1% 0;
-
-    background: #21150f;
-    border-radius: 12px 18px 18px 12px;
-
-    box-shadow: 0 14px 28px #0009;
-}
-
 .book {
-    position: absolute;
-    inset: 0;
-
-    display: flex;
-    perspective: 1800px;
-}
-
-/* OLD PAPER PAGES */
-
-.page {
     position: relative;
 
-    width: 50%;
-    height: 100%;
+    width: min(90vw, 820px);
+    height: min(57vh, 510px);
+    min-height: 280px;
 
-    overflow: hidden;
-    color: var(--ink);
+    display: flex;
 
-    background:
-        radial-gradient(
-            ellipse at 18% 20%,
-            #fff8e5aa,
-            transparent 42%
-        ),
-        radial-gradient(
-            ellipse at 82% 85%,
-            #b78c5733,
-            transparent 40%
-        ),
-        repeating-linear-gradient(
-            0deg,
-            #ead6b4 0px,
-            #ead6b4 2px,
-            #e5cda7 3px,
-            #ead6b4 5px
-        );
-
-    border: 1px solid #b89565;
+    filter: drop-shadow(0 24px 32px #0009);
 }
 
-.page.left {
-    border-radius: 12px 2px 3px 12px;
-
-    padding: 20px 24px 18px 30px;
-
-    box-shadow: inset -15px 0 22px #65432125;
-}
-
-.page.right {
-    border-radius: 2px 12px 12px 3px;
-
-    padding: 20px 30px 18px 24px;
-
-    box-shadow: inset 15px 0 22px #65432125;
-}
-
-.page::after {
+.book::before {
     content: "";
+
     position: absolute;
-    inset: 8px;
-    border: 1px solid #bd9b6b66;
-    pointer-events: none;
-}
-
-/* PAGE HEADINGS */
-
-.page-heading {
-    height: 28px;
-
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-
-    color: #9b7448;
-    font: 9px Arial;
-    letter-spacing: .2em;
-    text-transform: uppercase;
-
-    position: relative;
-    z-index: 2;
-}
-
-.ornament {
-    font: 20px Georgia;
-    color: #a77c4d;
-}
-
-/* PHOTO GRID */
-
-.photo-grid {
-    height: calc(100% - 32px);
-
-    display: grid;
-    grid-template-rows: 1fr 1fr;
-    gap: 12px;
-
-    position: relative;
-    z-index: 2;
-}
-
-/* PHOTO FRAMES */
-
-.photo-card {
-    min-height: 0;
-
-    position: relative;
-
-    padding: 6px 7px 5px;
-
-    background: #fff8e9;
-    border: 1px solid #d2bd98;
-
-    box-shadow: 0 4px 9px #60472c35;
-
-    display: flex;
-    flex-direction: column;
-
-    transform: rotate(-1deg);
-}
-
-.photo-card:nth-child(2) {
-    transform: rotate(1deg);
-    margin-left: 5%;
-}
-
-.page.right .photo-card:nth-child(1) {
-    transform: rotate(1deg);
-    margin-right: 3%;
-}
-
-.page.right .photo-card:nth-child(2) {
-    transform: rotate(-1deg);
-    margin-left: 4%;
-}
-
-/* PAPER TAPE */
-
-.photo-card::before {
-    content: "";
-    position: absolute;
-
-    z-index: 3;
-    top: -5px;
-    left: 36%;
-
-    width: 48px;
-    height: 13px;
-
-    background: #e9d5a4cc;
-
-    border-left: 1px solid #b99b6c55;
-    border-right: 1px solid #b99b6c55;
-
-    transform: rotate(-4deg);
-}
-
-/* PHOTOS */
-
-.photo-card img {
-    display: block;
-
-    width: 100%;
-    height: calc(100% - 18px);
-
-    min-height: 0;
-
-    object-fit: contain;
-    object-position: center;
-
-    background: #dfd0b5;
-}
-
-.photo-caption {
-    height: 18px;
-
-    display: flex;
-    align-items: center;
-    justify-content: center;
-
-    text-align: center;
-
-    color: #72563f;
-
-    font: italic 11px Georgia;
-
-    white-space: nowrap;
-    overflow: hidden;
-    text-overflow: ellipsis;
-}
-
-.photo-card.image-error {
-    justify-content: center;
-    align-items: center;
-    background: #ead8b8;
-}
-
-.photo-card.image-error::after {
-    content: "Photo not found - check filename";
-    font: 10px Arial;
-    color: #7b4b3c;
-    text-align: center;
-}
-
-.photo-card.image-error img {
-    display: none;
-}
-
-/* SPIRAL BINDING */
-
-.book-spine {
-    position: absolute;
-
-    z-index: 5;
-
     left: 50%;
-    top: 0;
-    bottom: 0;
+    top: 5px;
+    bottom: 5px;
 
-    width: 30px;
+    width: 17px;
 
     transform: translateX(-50%);
 
     background: linear-gradient(
         90deg,
-        #76502e,
-        #d3b17c 25%,
-        #674326 48%,
-        #d8b982 70%,
-        #76502e
+        #92704a,
+        #d8bd91 28%,
+        #6d5037 52%,
+        #e4c99c 78%,
+        #8d6845
     );
 
-    box-shadow: 0 0 13px #42281388;
+    z-index: 4;
+    border-radius: 4px;
+    box-shadow: 0 0 12px #4a2e1b66;
 }
 
-.book-spine::before {
-    content: "";
-
-    position: absolute;
-    inset: 7px 4px;
-
-    background: repeating-linear-gradient(
-        to bottom,
-        transparent 0 13px,
-        #3d281a 13px 16px,
-        transparent 16px 27px
-    );
-}
-
-/* PAGE TURN */
-
-.page-turn {
-    position: absolute;
-
-    z-index: 6;
-    top: 0;
-    right: 0;
+.book-page {
+    position: relative;
 
     width: 50%;
     height: 100%;
 
-    transform-origin: left center;
-    transform-style: preserve-3d;
-
-    pointer-events: none;
-}
-
-.page-turn.turn {
-    animation: turnPage .9s ease forwards;
-}
-
-.page-turn::before,
-.page-turn::after {
-    content: "";
-
-    position: absolute;
-    inset: 0;
-
-    backface-visibility: hidden;
-
-    border: 1px solid #b89565;
+    overflow: hidden;
 
     background: linear-gradient(
         90deg,
-        #c9aa7b,
-        #f5e5c4 18%,
-        #e8d2ac
+        #dfc99f,
+        #fbf2df 8%,
+        #f7ecd6 92%,
+        #e3d0ad
     );
+
+    border: 1px solid #d3b98e;
+    color: #59443c;
 }
 
-.page-turn::after {
-    transform: rotateY(180deg);
+.book-page.left {
+    border-radius: 9px 0 0 8px;
+
+    box-shadow: inset -12px 0 18px #8c6b4422;
+
+    padding: clamp(15px, 3vw, 34px);
+
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    text-align: center;
 }
 
-@keyframes turnPage {
-    from {
-        transform: rotateY(0);
-    }
+.book-page.right {
+    border-radius: 0 9px 8px 0;
 
-    to {
-        transform: rotateY(-180deg);
-    }
+    box-shadow: inset 12px 0 18px #8c6b4422;
+
+    padding: clamp(10px, 2vw, 20px);
+
+    display: flex;
+    flex-direction: column;
 }
 
-/* STORY MESSAGES */
+.book-kicker {
+    font: 9px Arial, sans-serif;
+    letter-spacing: .22em;
+    text-transform: uppercase;
+    color: #a17c59;
+    margin-bottom: 18px;
+}
 
-.message {
-    width: min(92vw, 880px);
-    min-height: 65px;
+.book-note {
+    font-size: clamp(15px, 2vw, 23px);
+    line-height: 1.55;
+    font-style: italic;
+    color: #604b52;
+}
+
+.book-ornament {
+    margin-top: 22px;
+    color: #b18b62;
+    font-size: 22px;
+    letter-spacing: .3em;
+}
+
+/* SINGLE PHOTO FRAME */
+
+.photo-wrap {
+    position: relative;
+
+    flex: 1;
+    min-height: 0;
+
+    background: #e8deca;
+    border: 7px solid #fff9ed;
+
+    box-shadow: 0 4px 13px #654a3030;
+
+    overflow: hidden;
+
+    display: grid;
+    place-items: center;
+}
+
+.photo-wrap img {
+    width: 100%;
+    height: 100%;
+
+    object-fit: contain;
+    object-position: center;
+
+    display: block;
+
+    opacity: 1;
+    transition: opacity .35s ease;
+}
+
+.photo-wrap img.changing {
+    opacity: 0;
+}
+
+.photo-caption {
+    min-height: 34px;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
 
     text-align: center;
 
-    font-size: clamp(15px, 2.4vw, 22px);
-    line-height: 1.5;
+    padding: 6px 4px 0;
+
+    color: #604b52;
+    font: italic 12px Georgia, serif;
+    line-height: 1.25;
+}
+
+/* STORY MESSAGE */
+
+.message {
+    width: min(90vw, 800px);
+    min-height: 58px;
+
+    text-align: center;
+
+    font-size: clamp(16px, 2.8vw, 23px);
+    line-height: 1.42;
 
     color: #fff5f2;
     text-shadow: 0 3px 22px #000;
@@ -531,7 +358,8 @@ h1 {
     opacity: 0;
     transform: translateY(9px);
 
-    transition: opacity .35s ease;
+    transition: opacity .35s ease, transform .35s ease;
+
     padding: 0 8px;
 }
 
@@ -542,10 +370,10 @@ h1 {
 
 .memory-count {
     position: absolute;
-    bottom: 13px;
+    bottom: 16px;
     right: 20px;
 
-    font: 10px Arial;
+    font: 10px Arial, sans-serif;
     letter-spacing: .2em;
     color: #fff9;
 }
@@ -583,12 +411,13 @@ h1 {
 }
 
 .hint {
-    font: 10px Arial;
+    font: 10px Arial, sans-serif;
     letter-spacing: .16em;
+    color: #f2dce3;
     margin-top: 22px;
 }
 
-/* FLOATING LIGHTS */
+/* LIGHT PARTICLES */
 
 .particle {
     position: absolute;
@@ -629,64 +458,70 @@ h1 {
 @media(max-width:600px) {
 
     .top {
-        padding: 13px 14px;
+        padding: 15px;
     }
 
     .brand {
         font-size: 8px;
     }
 
-    .book-stage {
-        width: 96vw;
-        height: min(51vh,430px);
-        min-height: 275px;
+    .screen {
+        padding-left: 10px;
+        padding-right: 10px;
     }
 
-    .page.left {
-        padding: 8px 8px 9px 10px;
+    .story-content {
+        gap: 12px;
+        padding-top: 20px;
     }
 
-    .page.right {
-        padding: 8px 10px 9px 8px;
+    .book {
+        width: 94vw;
+        height: min(48vh,410px);
+        min-height: 260px;
     }
 
-    .page-heading {
-        height: 23px;
+    .book-page.left {
+        padding: 10px;
+    }
+
+    .book-page.right {
+        padding: 8px;
+    }
+
+    .book-kicker {
         font-size: 7px;
         letter-spacing: .12em;
+        margin-bottom: 10px;
     }
 
-    .photo-grid {
-        height: calc(100% - 25px);
-        gap: 8px;
+    .book-note {
+        font-size: clamp(12px,3.3vw,16px);
+        line-height: 1.4;
     }
 
-    .photo-card {
-        padding: 4px;
+    .book-ornament {
+        font-size: 16px;
+        margin-top: 12px;
     }
 
-    .photo-card img {
-        height: calc(100% - 15px);
+    .photo-wrap {
+        border-width: 5px;
     }
 
     .photo-caption {
-        height: 15px;
-        font-size: 8px;
-    }
-
-    .book-spine {
-        width: 21px;
+        font-size: 10px;
+        min-height: 29px;
     }
 
     .message {
-        font-size: 15px;
-        min-height: 70px;
+        font-size: 16px;
+        min-height: 66px;
     }
 
     .memory-count {
-        bottom: 8px;
-        right: 10px;
-        font-size: 8px;
+        bottom: 10px;
+        right: 12px;
     }
 
     .final {
@@ -696,18 +531,35 @@ h1 {
 
 @media(max-height:650px) {
 
-    .book-stage {
-        height: 47vh;
-        min-height: 250px;
+    .book {
+        height: 48vh;
     }
 
     .story-content {
-        gap: 7px;
+        gap: 8px;
     }
 
     .message {
-        font-size: 14px;
-        min-height: 52px;
+        font-size: 15px;
+    }
+
+    .final {
+        padding: 12px;
+    }
+
+    .newyear {
+        margin-top: 12px;
+    }
+
+    .signature {
+        margin-top: 12px;
+    }
+}
+
+@media(prefers-reduced-motion:reduce) {
+    *, *::before, *::after {
+        animation-duration: .01ms !important;
+        transition-duration: .01ms !important;
     }
 }
 </style>
@@ -720,15 +572,8 @@ h1 {
 <div class="grain"></div>
 
 <header class="top">
-
-    <div class="brand">
-        A story held in my world
-    </div>
-
-    <button class="sound" id="soundBtn">
-        SOUND ON
-    </button>
-
+    <div class="brand">A story held in my world</div>
+    <button class="sound" id="soundBtn">SOUND ON</button>
 </header>
 
 
@@ -738,9 +583,7 @@ h1 {
 
     <div class="intro">
 
-        <div class="eyebrow">
-            A little world of memories
-        </div>
+        <div class="eyebrow">A little world of memories</div>
 
         <h1>
             The Love<br>
@@ -763,89 +606,59 @@ h1 {
 </section>
 
 
-<!-- SCRAPBOOK STORY -->
+<!-- STORY PAGE -->
 
 <section class="screen" id="story">
 
     <div class="story-content">
 
-        <div class="book-stage">
+        <div class="book" id="book">
 
-            <div class="book">
+            <div class="book-page left">
 
-                <!-- LEFT PAGE -->
+                <div class="book-kicker">
+                    A page from my heart
+                </div>
 
-                <div class="page left">
+                <div class="book-note" id="bookNote">
+                    Some memories never leave us.
+                    They stay quietly, like a story written
+                    between the pages.
+                </div>
 
-                    <div class="page-heading">
+                <div class="book-ornament">
+                    ✧ · ✧
+                </div>
 
-                        <span>Pages from my heart</span>
+            </div>
 
-                        <span class="ornament">❧</span>
 
-                    </div>
+            <div class="book-page right">
 
-                    <div class="photo-grid" id="leftGrid">
+                <div class="photo-wrap">
 
-                        <div class="photo-card">
-                            <img alt="Memory photograph">
-                            <div class="photo-caption"></div>
-                        </div>
-
-                        <div class="photo-card">
-                            <img alt="Memory photograph">
-                            <div class="photo-caption"></div>
-                        </div>
-
-                    </div>
+                    <img
+                        id="mainPhoto"
+                        src="./05-blazer-memory.webp"
+                        alt="A memory"
+                    >
 
                 </div>
 
-
-                <!-- RIGHT PAGE -->
-
-                <div class="page right">
-
-                    <div class="page-heading">
-
-                        <span>Moments I keep</span>
-
-                        <span class="ornament">✧</span>
-
-                    </div>
-
-                    <div class="photo-grid" id="rightGrid">
-
-                        <div class="photo-card">
-                            <img alt="Memory photograph">
-                            <div class="photo-caption"></div>
-                        </div>
-
-                        <div class="photo-card">
-                            <img alt="Memory photograph">
-                            <div class="photo-caption"></div>
-                        </div>
-
-                    </div>
-
+                <div class="photo-caption" id="photoCaption">
+                    A frame I will always remember.
                 </div>
-
-
-                <div class="book-spine"></div>
-
-                <div class="page-turn" id="pageTurn"></div>
 
             </div>
 
         </div>
 
-
-        <div class="message" id="message"></div>
+        <div class="message" id="message" aria-live="polite"></div>
 
     </div>
 
     <div class="memory-count" id="memoryCount">
-        MEMORIES 01–04 / 08
+        01 / 08
     </div>
 
 </section>
@@ -857,9 +670,7 @@ h1 {
 
     <div class="final">
 
-        <div class="eyebrow">
-            For you, Princess
-        </div>
+        <div class="eyebrow">For you, Princess</div>
 
         <h1 id="endingTitle">
             Some feelings<br>
@@ -903,7 +714,7 @@ h1 {
 
 <script>
 
-/* AUDIO */
+/* ELEMENTS */
 
 const audio = document.getElementById("audio");
 
@@ -911,13 +722,16 @@ const intro = document.getElementById("intro");
 const story = document.getElementById("story");
 const ending = document.getElementById("ending");
 
+const photo = document.getElementById("mainPhoto");
+const caption = document.getElementById("photoCaption");
+
 const message = document.getElementById("message");
 const count = document.getElementById("memoryCount");
 
-const pageTurn = document.getElementById("pageTurn");
+const bookNote = document.getElementById("bookNote");
 
 
-/* PHOTOS IN YOUR REQUESTED ORDER */
+/* PHOTOS - ORIGINAL ORDER */
 
 const photos = [
 
@@ -964,18 +778,44 @@ const photos = [
 ];
 
 
-/* TWO SCRAPBOOK SPREADS */
+/* PHOTO TIMINGS */
 
-const spreads = [
+const scenes = [
+    0,
+    8.5,
+    17,
+    25.5,
+    34,
+    42.5,
+    51,
+    59.5
+];
 
-    [0, 1, 2, 3],
 
-    [4, 5, 6, 7]
+/* LEFT PAGE TEXT */
+
+const bookNotes = [
+
+    "Some memories never leave us. They stay quietly, like a story written between the pages.",
+
+    "Even the simplest moments can become the ones we remember the most.",
+
+    "There are memories that time cannot change, no matter how quietly they are kept.",
+
+    "If I could turn back time, I would still treasure the moments we shared.",
+
+    "Some days become special simply because they happened with you.",
+
+    "Every story has a beginning. This is one I will always remember.",
+
+    "A favourite memory is one the heart keeps returning to.",
+
+    "And on this final page, I wish you nothing but happiness, Princess. ❤️"
 
 ];
 
 
-/* STORY MESSAGES AND TIMINGS */
+/* MESSAGES */
 
 const messages = [
 
@@ -1013,10 +853,8 @@ const messages = [
 
 
 let started = false;
-
-let lastSpread = -1;
+let lastPhoto = -1;
 let lastMessage = -1;
-
 let raf = 0;
 let endingShown = false;
 
@@ -1026,9 +864,7 @@ let endingShown = false;
 function showScreen(which) {
 
     [intro, story, ending].forEach(screen => {
-
         screen.classList.remove("active");
-
     });
 
     which.classList.add("active");
@@ -1036,100 +872,54 @@ function showScreen(which) {
 }
 
 
-/* LOAD PHOTOS */
+/* CHANGE PHOTO - NO DUPLICATE IMAGE */
 
-function fillGrid(gridId, indices) {
+function setPhoto(index) {
 
-    const grid = document.getElementById(gridId);
+    if (index === lastPhoto) return;
 
-    const cards = grid.querySelectorAll(".photo-card");
+    lastPhoto = index;
 
-    indices.forEach((photoIndex, slot) => {
+    const item = photos[index];
 
-        const item = photos[photoIndex];
+    const loader = new Image();
 
-        const card = cards[slot];
-
-        const img = card.querySelector("img");
-
-        card.classList.remove("image-error");
-
-        img.alt = item.caption;
-
-        img.onload = () => {
-
-            card.classList.remove("image-error");
-
-        };
-
-        img.onerror = () => {
-
-            card.classList.add("image-error");
-
-            console.error(
-                "Photo failed to load:",
-                item.src,
-                "Check filename and GitHub folder."
-            );
-
-        };
-
-        img.src = item.src;
-
-        card.querySelector(".photo-caption").textContent =
-            item.caption;
-
-    });
-
-}
+    count.textContent =
+        String(index + 1).padStart(2, "0") +
+        " / " +
+        String(photos.length).padStart(2, "0");
 
 
-/* CHANGE SCRAPBOOK PAGES */
+    loader.onload = () => {
 
-function setSpread(index) {
+        photo.classList.add("changing");
 
-    if (index === lastSpread) return;
+        window.setTimeout(() => {
 
-    const previous = lastSpread;
+            photo.src = item.src;
 
-    lastSpread = index;
+            caption.textContent = item.caption;
 
-    const ids = spreads[index];
+            bookNote.textContent = bookNotes[index];
 
-    count.textContent = index === 0
-        ? "MEMORIES 01–04 / 08"
-        : "MEMORIES 05–08 / 08";
+            photo.classList.remove("changing");
 
-
-    const reveal = () => {
-
-        fillGrid("leftGrid", ids.slice(0, 2));
-
-        fillGrid("rightGrid", ids.slice(2, 4));
-
-        pageTurn.classList.remove("turn");
+        }, 180);
 
     };
 
 
-    if (previous < 0) {
+    loader.onerror = () => {
 
-        reveal();
+        console.error(
+            "Could not load photo:",
+            item.src
+        );
 
-        return;
-
-    }
+    };
 
 
-    pageTurn.classList.add("turn");
-
-    window.setTimeout(reveal, 450);
-
-    window.setTimeout(() => {
-
-        pageTurn.classList.remove("turn");
-
-    }, 920);
+    loader.src = item.src;
 
 }
 
@@ -1140,10 +930,12 @@ function updateFromAudio() {
 
     if (!started || audio.paused) return;
 
-    const t = audio.currentTime;
+    const time = audio.currentTime;
 
 
-    if (t >= 65 && !endingShown) {
+    /* SHOW ENDING */
+
+    if (time >= 65 && !endingShown) {
 
         endingShown = true;
 
@@ -1154,27 +946,40 @@ function updateFromAudio() {
 
     if (!endingShown) {
 
-        setSpread(t >= 32.5 ? 1 : 0);
+        let index = 0;
+
+        for (let i = 0; i < scenes.length; i++) {
+
+            if (time >= scenes[i]) {
+                index = i;
+            }
+
+        }
+
+        setPhoto(index);
 
 
-        const mi = messages.findIndex(m => {
+        /* DISPLAY MESSAGES */
 
-            return t >= m.start && t < m.end;
+        const messageIndex = messages.findIndex(item => {
+
+            return time >= item.start && time < item.end;
 
         });
 
 
-        if (mi !== lastMessage) {
+        if (messageIndex !== lastMessage) {
 
-            lastMessage = mi;
+            lastMessage = messageIndex;
 
-            if (mi < 0) {
+            if (messageIndex < 0) {
 
                 message.classList.remove("show");
 
             } else {
 
-                message.textContent = messages[mi].text;
+                message.textContent =
+                    messages[messageIndex].text;
 
                 message.classList.add("show");
 
@@ -1200,7 +1005,7 @@ async function startStory() {
 
     showScreen(story);
 
-    setSpread(0);
+    setPhoto(0);
 
     try {
 
@@ -1254,7 +1059,7 @@ document.getElementById("soundBtn").addEventListener(
 
                     showScreen(story);
 
-                    setSpread(0);
+                    setPhoto(0);
 
                 }
 
@@ -1295,30 +1100,32 @@ audio.addEventListener("ended", () => {
 });
 
 
-/* FLOATING GOLDEN PARTICLES */
+/* FLOATING LIGHTS */
 
-for (let i = 0; i < 24; i++) {
+for (let i = 0; i < 28; i++) {
 
-    const p = document.createElement("i");
+    const particle = document.createElement("i");
 
-    p.className = "particle";
+    particle.className = "particle";
 
-    p.style.left = Math.random() * 100 + "%";
+    particle.style.left =
+        Math.random() * 100 + "%";
 
-    p.style.bottom = (-10 + Math.random() * 20) + "%";
+    particle.style.bottom =
+        (-10 + Math.random() * 20) + "%";
 
-    p.style.animationDuration =
+    particle.style.animationDuration =
         (9 + Math.random() * 13) + "s";
 
-    p.style.animationDelay =
+    particle.style.animationDelay =
         (-Math.random() * 18) + "s";
 
-    document.getElementById("app").appendChild(p);
+    document.getElementById("app").appendChild(particle);
 
 }
 
 
-/* PRELOAD ALL PHOTOS */
+/* PRELOAD PHOTOS */
 
 photos.forEach(item => {
 
